@@ -1,16 +1,16 @@
 # Locally computed intrinsic Git-object SWHIDs for 06_Erdos160_Upper_and_Direct4AP
 # NOTE: Intrinsic SWHIDs are deterministic SHA-1 hashes of Git objects (ISO/IEC 18670).
 # Archival ingestion into archive.softwareheritage.org requires pushing to a public origin and Save Code Now.
-swh:1:rev:0fe959852476aa713fc59f3bae6d2eef227b4922  HEAD
-swh:1:dir:972712d4536da029fdffd01a6e0210e4f0a76436  HEAD^{tree}
+swh:1:rev:3253c514cc722679fabc4576be9355c2cfbd4401  HEAD
+swh:1:dir:424e3a609e123613aa2603ce6c30c67baabdbac4  HEAD^{tree}
 swh:1:cnt:801a48e1906eaba92ee805791df9ee6eeb11e8d4  .editorconfig
 swh:1:cnt:c4a67d46b583697e8ef7ed030ca0f047d55976f7  .gitattributes
 swh:1:cnt:4737f34e84a7c5fff47dc6ca3be4193c3e53328f  .github/workflows/verify.yml
-swh:1:cnt:3270e62dd62ecdb8cf0337ad29b0c86d8ad0c41f  .gitignore
+swh:1:cnt:9b57cd0c8d94359cabc36c715d8b8e6df466cba0  .gitignore
 swh:1:cnt:0e207b61b4f6c9b1c153e91a21a8c8d5ecdb970e  .zenodo.json
 swh:1:cnt:80bb7ae1352207181ae19afed999f9a16bf2a9c2  AGENTS.md
 swh:1:cnt:e87dd5d70a957634c13a9738415527442644037b  CHANGELOG.md
-swh:1:cnt:65e825b7ef350944604e9394828955dacec2bc6e  CHECKSUMS.sha256
+swh:1:cnt:09948dda3d3447801e4614ca5528d921a7a35c29  CHECKSUMS.sha256
 swh:1:cnt:fd1aebdcc9edf3c967719991132029da278180ce  CITATION.cff
 swh:1:cnt:5df8b64c06f5ad78d25df1378d4790df29d46cae  CLAIMS.md
 swh:1:cnt:43c994c2d3617f947bcb5adf1933e21dabe46bb5  CLAUDE.md
@@ -29,11 +29,11 @@ swh:1:cnt:e6f3e969ee86601edf3fcaa02bb2067e1df1cde1  ROADMAP.md
 swh:1:cnt:f2a843006a78b8c061960f4425e88c7257b1d7b2  SECURITY.md
 swh:1:cnt:8fb8495b46207b827eaacf60bdd33986ce99c932  STATEMENT_FIDELITY.md
 swh:1:cnt:9e6145e0c0d8ba4fc458200276015f2e09216f82  SUPPORT.md
+swh:1:cnt:ad1882ad6c285108056006f073940d86c85c2178  SWHIDS.txt
 swh:1:cnt:bbad12522a58147553f370deb459138426b143b1  Solution.lean
 swh:1:cnt:5be1eac348aa5f6344d61f8759209f95ea56748f  THIRD_PARTY_NOTICES.md
 swh:1:cnt:3eefcb9dd5b38e2c1dc061052455dd97bcd51e6c  VERSION
 swh:1:cnt:bade0b0d73b0482e8dec61bb02ffc72db98913dd  VerifyAxioms.lean
-swh:1:cnt:a8baf8b3c2f41070b615e146ccfcd9eb68d556fe  audit_artifacts/nanoda_config.json
 swh:1:cnt:8df9d4c60b8c80bcad75c5203a795995ecab03da  audit_artifacts/oracle_report.json
 swh:1:cnt:9a8f16ba857b5b5fe1c9551ff7f432cf527df2e9  audit_artifacts/six_kernel_report.json
 swh:1:cnt:315067ddba7645889a20804bc277ad2040ede319  audit_artifacts/verify_axioms_output.txt
