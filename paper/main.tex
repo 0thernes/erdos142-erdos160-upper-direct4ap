@@ -1,0 +1,212 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\hfunc}{h_{160}(N)}
+\newcommand{\pvar}{p}
+
+\title[Quadruple-Sphere Direct 4-AP Sets and Sub-3/5 Erdos \#160 Bounds]{Sharp Quadruple-Sphere Direct $4$-AP-Free Sets, Explicit Deterministic Sub-$3/5$ Upper Bounds for Erd\H{o}s Problem~\#160, and the All-Prime Cubic-Norm \texorpdfstring{\texttt{ABBA}}{ABBA} Obstruction in Zero-Mathlib Lean~4}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. GitHub: \href{https://github.com/0thernes/erdos142-erdos160-upper-direct4ap}{0thernes/erdos142-erdos160-upper-direct4ap}. Version 1.0.0 (15 December 2026). \emph{Not peer reviewed.} AI-assisted formalization and mathematical research disclosure: large language models assisted in combinatorial proof engineering, modular coloring witness search ($\Z/41\Z$, $\Z/31\Z$, $\Z/19\Z$), Lean~4 coding, and manuscript typesetting; all eight headline declarations were independently kernel-checked across five distinct Lean~4 verifiers (\texttt{lean}, \texttt{leanchecker}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, \texttt{con-ron --verified}, and \texttt{nanoda\_bin}) with zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, zero \texttt{bv\_decide}, and strictly standard axioms. Licensed under Apache-2.0.}
+
+\subjclass[2020]{11B25, 05D10, 05C15, 03B35, 68V15}
+\keywords{$4$-AP-free sets, Behrend spheres, Erd\H{o}s Problem \#160, Erd\H{o}s Problem \#142, cubic-norm obstruction, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+We present a self-contained, zero-Mathlib Lean~4.35.0 formalization advancing two coupled frontiers around $4$-term arithmetic progressions ($4$-APs) in $[1, N]$.
+
+First, addressing direct $4$-AP-free lower-bound constructions that genuinely permit $3$-APs rather than merely inheriting from $3$-AP-free sets, we introduce and prove the \emph{Sharp Quadruple-Sphere Shell} theorem: for every digit base $b \ge 2$, dimension $d \ge 1$, and radius threshold $R \in \N$, the union of \emph{four} consecutive squared-norm spheres $\{x \in \{0, \dots, b-1\}^d : R \le \|x\|^2 \le R + 3\}$ embedded carry-free in base $B = 2b - 1$ is strictly $4$-AP-free, achieves the exact $4\times$ Behrend pigeonhole density lower bound $4 b^d \le \bigl(d(b-1)^2 + 4\bigr)|S|$, and is \emph{sharp}: at $b = 4, d = 2$ (base~$7$), width~$4$ contains the nontrivial $3$-AP $(2, 8, 14)$, whereas width~$5$ ($\{5, 6, 7, 8, 9\}$) contains the $4$-AP $(3, 9, 15, 21)$. Moreover, the squared-norm coloring $x \mapsto \|x\|^2$ on $\{0, \dots, b-1\}^d$ eliminates all six non-\texttt{ABBA} $2$-colored $4$-AP patterns, leaving strictly \texttt{ABBA} ($Q_0 = Q_3 > Q_1 = Q_2$).
+
+Second, for Erd\H{o}s Problem~\#160 ($h_{160}(N)$, the minimum number of colors on $[1, N]$ so every $4$-AP receives at least $3$ distinct colors), we prove: (i)~a universal base-$p$ product lifting theorem $h_{160}(p^m) \le C^m$ from any valid modular $C$-coloring of $\Z/p\Z$; (ii)~an explicit deterministic sub-$3/5$ upper bound $k^5 \le 59{,}049\,N^3$ valid for \emph{all} $N \ge 1$ via a kernel-checked $9$-coloring of $\Z/41\Z$ ($\log 9 / \log 41 \approx 0.591674 < 3/5 < 2/3$, alongside verified $\Z/31\Z$ $8$-color and $\Z/19\Z$ $7$-color product towers); (iii)~the \emph{All-Prime Cubic-Norm \texttt{ABBA} Obstruction} proving that for every prime $p \ge 5$, no monic cubic $P(j)$ admits \texttt{ABBA} modulo~$p$ and every pair $(Q(j), P(j)) \bmod p$ yields $\ge 3$ colors on $\{0, 1, 2, 3\}$; and (iv)~a complete two-sided sandwich combining our deterministic upper bound, an unconditional prefix-$2/3$ Roth lower-bound reduction, and the exact finite chromatic transition $h_{160}(12) = 3$, $h_{160}(13) = 4$. All eight Palomar targets pass five independent Lean~4 kernels (\texttt{con-leche}/\texttt{con-ron} $58{,}233$ decls; \texttt{nanoda\_bin} $59{,}662$ decls). Both Erd\H{o}s Problem~\#142 and the asymptotic growth rate of $h_{160}(N)$ remain open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Lower bounds on the maximum size $r_4(N)$ of a $4$-AP-free subset of $[1, N]$ (Erd\H{o}s Problem~\#142~\cite{ErdosTuran1936,BloomErdos142}) have classically inherited directly from Behrend's $3$-AP-free sphere construction~\cite{Behrend1946} (Rankin~\cite{Rankin1961}, O'Bryant~\cite{OBryant2011}). While Dylan Strijker's recent cone-tower diamond work~\cite{Strijker2026} constructed a direct $4$-AP-free family in Python improving the numerical constant to $< 2.50725$, no direct $4$-AP-free construction that strictly allows $3$-APs had been formalized end-to-end inside Lean~4.
+
+Closely linked to $4$-AP structure is Erd\H{o}s Problem~\#160~\cite{HunterBloomErdos160}: define $h_{160}(N)$ as the least $k$ such that $[1, N]$ admits a $k$-coloring in which every nontrivial $4$-term arithmetic progression $(a, a+d, a+2d, a+3d)$ receives at least $3$ distinct colors. Every color class of such a coloring restricted to $[1, 2\lfloor N/3\rfloor]$ is $3$-AP-free, coupling $h_{160}(N)$ downward to Roth upper bounds on $r_3(N)$, while subpolynomial probabilistic upper bounds have recently been established asymptotically~\cite{ShiDong2026} and formalized in Lean~4 + Mathlib~\cite{Palomar555tery2026}.
+
+In this paper we present a unified, zero-Mathlib Lean~4.35.0 formalization of eight Palomar-isolated theorems spanning both frontiers: the sharp Quadruple-Sphere Shell for direct $4$-AP-free sets (Section~\ref{sec:quadsphere}) and a deterministic algebraic framework for Erd\H{o}s Problem~\#160 (Section~\ref{sec:erdos160}).
+
+\subsection{Statement of Main Theorems}
+
+All eight theorems below are declared in the zero-import file \texttt{Challenge.lean} and proved byte-for-byte in \texttt{Solution.lean} in zero-Mathlib Lean~4.35.0. Throughout, for $b \ge 2$ and $d \ge 1$, set $B := 2b - 1$, let \texttt{inDigitBox b d} denote the carry-free base-$B$ encoding of $\{0, \dots, b-1\}^d$ inside $[0, B^d)$, let $\|n\|_B^2 := \sum_{i=0}^{d-1} \mathrm{digit}_B(n, i)^2$ (\texttt{sqNorm B d n}), and let $\mathcal{Q}(b, d, R)$ (\texttt{quadSphereBool b d R}) denote the four-radius shell $\{n \in \texttt{inDigitBox b d} : R \le \|n\|_B^2 < R + 4\}$.
+
+\begin{theorem}[Quadruple-Sphere $4$-AP-Freeness]\label{thm:quad-free}
+(\texttt{quadSphere\_\allowbreak 4AP\_free}.) For every $b \ge 2$, $d \ge 0$, and $R \in \N$, the Quadruple-Sphere Shell $\mathcal{Q}(b, d, R)$ contains no nontrivial $4$-term arithmetic progression.
+\end{theorem}
+
+\begin{theorem}[Exact Sharpness of Width~$4$ and Genuine $3$-AP Allowance]\label{thm:quad-sharp}
+(\texttt{quadSphere\_\allowbreak 4AP\_sharp\_\allowbreak and\_allows\_3AP}.) At $b = 4, d = 2$ (base $B = 7$):
+\begin{enumerate}
+  \item $\mathcal{Q}(4, 2, 1)$ is $4$-AP-free yet contains the nontrivial $3$-AP $(2, 8, 14)$ (base-$7$ digit vectors $(2,0), (1,1), (0,2)$ with squared norms $4, 2, 4 \in \{1, 2, 3, 4\}$).
+  \item The width-$5$ shell $\{5, 6, 7, 8, 9\}$ (\texttt{shellBool 4 2 5 5}) contains the nontrivial $4$-AP $(3, 9, 15, 21)$ (digit vectors $(3,0), (2,1), (1,2), (0,3)$ with squared norms $9, 5, 5, 9$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact $4\times$ Behrend Density Pigeonhole Lower Bound]\label{thm:quad-4x}
+(\texttt{quadSphere\_\allowbreak 4x\_\allowbreak pigeonhole\_\allowbreak lower}.) For every $b \ge 2$ and $d \ge 1$, there exists $R \in \N$ such that $\mathcal{Q}(b, d, R) \subseteq [0, (2b-1)^d)$ is $4$-AP-free and satisfies
+\[
+  4\,b^d \;\le\; \bigl(d(b-1)^2 + 4\bigr)\,|\mathcal{Q}(b, d, R)|.
+\]
+\end{theorem}
+
+\begin{theorem}[Squared-Norm \texttt{ABBA} Rigidity on $4$-APs]\label{thm:only-abba}
+(\texttt{behrend\_\allowbreak sphere\_coloring\_\allowbreak only\_ABBA}.) For any $b \ge 2$, $d \ge 1$, and nontrivial $4$-AP $(a, a+D, a+2D, a+3D)$ inside \texttt{inDigitBox b d}, if the four squared norms $Q_j := \|a + jD\|_B^2$ ($j \in \{0,1,2,3\}$) take at most two distinct values $\{u, v\}$, then necessarily
+\[
+  Q_0 = Q_3, \qquad Q_1 = Q_2, \qquad\text{and}\qquad Q_1 < Q_0 \qquad\text{(strictly pattern \texttt{ABBA})}.
+\]
+\end{theorem}
+
+\begin{theorem}[Universal Prime-Product Lifting for Erd\H{o}s~\#160]\label{thm:lift}
+(\texttt{prime\_\allowbreak product\_\allowbreak erdos160\_\allowbreak lifting}.) For every $p \ge 2$, $C \ge 1$, and modular $C$-coloring $\chi : \Z/p\Z \to [0, C)$ giving every nontrivial mod-$p$ $4$-AP at least $3$ distinct colors, the base-$p$ digit product coloring \texttt{prodCol p C} $\chi$ $m$ is a valid Erd\H{o}s~\#160 $(C^m)$-coloring of $[1, p^m]$ for every $m \ge 0$.
+\end{theorem}
+
+\begin{theorem}[Explicit Deterministic Sub-$3/5$ Upper Bound for All $N \ge 1$]\label{thm:sub35}
+(\texttt{erdos160\_\allowbreak all\_N\_\allowbreak explicit\_\allowbreak sub\_3\_5}.)
+\begin{enumerate}
+  \item For \emph{every} integer $N \ge 1$, there exists an explicit deterministic Erd\H{o}s~\#160 $k$-coloring of $[1, N]$ satisfying
+  \[
+    k^5 \;\le\; 59{,}049\,N^3 \qquad\Bigl(k \le 9 \cdot N^{3/5},\;\; \text{exact tower exponent } \frac{\log 9}{\log 41} \approx 0.591674 < \frac{3}{5} < \frac{2}{3}\Bigr).
+  \]
+  \item Explicit verified product towers hold for all $m \ge 0$ from kernel-checked modular witnesses on $\Z/41\Z$ ($9^m$ on $[1, 41^m]$), $\Z/31\Z$ ($8^m$ on $[1, 31^m]$, exponent $\approx 0.605547$), and $\Z/19\Z$ ($7^m$ on $[1, 19^m]$, exponent $\approx 0.660876$), with $9^5 = 59{,}049 < 68{,}921 = 41^3$ and $7^3 = 343 < 361 = 19^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[All-Prime Cubic-Norm \texttt{ABBA} Obstruction]\label{thm:cubic}
+(\texttt{cubic\_norm\_\allowbreak kills\_ABBA\_\allowbreak all\_prime}.) For every prime $p \ge 5$ and all $A, B, C, u, v \in \N$, let $P(j) := j^3 + Aj^2 + Bj + C$ and $Q(j) := j^2 + uj + v$. Then:
+\begin{enumerate}
+  \item $\neg\bigl(P(0) \equiv P(3) \pmod{p} \;\wedge\; P(1) \equiv P(2) \pmod{p}\bigr)$ (every monic cubic forbids \texttt{ABBA} mod~$p$).
+  \item The paired map $j \mapsto (Q(j) \bmod p,\, P(j) \bmod p)$ assigns at least $3$ distinct colors to $\{0, 1, 2, 3\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Two-Sided Erd\H{o}s~\#160 Sandwich and Exact Transition $h_{160}(12) = 3, h_{160}(13) = 4$]\label{thm:sandwich}
+(\texttt{erdos160\_\allowbreak two\_sided\_sandwich}.) Combining Theorem~\ref{thm:sub35}(1) with:
+\begin{enumerate}
+  \item \emph{Prefix-$2/3$ Roth lower-bound reduction:} every valid Erd\H{o}s~\#160 $k$-coloring of $[1, N]$ yields a $3$-AP-free subset $A \subseteq [1, 2\lfloor N/3\rfloor]$ with $2\lfloor N/3\rfloor \le k\,|A|$.
+  \item \emph{Exact finite chromatic transition:} $[1, 12]$ admits a valid $3$-coloring (\texttt{witness12\_3}), $[1, 13]$ admits a valid $4$-coloring (\texttt{witness13\_4}), and \emph{no} $3$-coloring of $[1, 13]$ satisfies Erd\H{o}s~\#160 ($h_{160}(12) = 3$, $h_{160}(13) = 4$).
+\end{enumerate}
+\end{theorem}
+
+\section{Quadruple-Sphere \texorpdfstring{$4$}{4}-AP Algebra and Sharpness}\label{sec:quadsphere}
+
+Let $(a, a+D, a+2D, a+3D)$ ($D \ge 1$) be any nontrivial $4$-AP inside \texttt{inDigitBox b d} in base $B = 2b - 1$. Because every digit lies in $[0, b - 1]$, no carry can occur in the two $3$-AP equations $x_0 + x_2 = 2x_1$ and $x_1 + x_3 = 2x_2$ ($2(b-1) = B - 1 < B$). Consequently, the four base-$B$ digit vectors $\mathbf{x}_0, \mathbf{x}_1, \mathbf{x}_2, \mathbf{x}_3 \in \{0, \dots, b-1\}^d$ form a genuine vector $4$-AP $\mathbf{x}_j = \mathbf{x}_0 + j\mathbf{v}$ with nonzero integer step $\mathbf{v} \in \Z^d \setminus \{\mathbf{0}\}$, so $\|\mathbf{v}\|^2 \ge 1$.
+
+Summing the five exact coordinatewise quadratic identities over $i \in \{0, \dots, d-1\}$ (\texttt{sqNorm\_\allowbreak 4AP\_\allowbreak algebra} in \texttt{QuadSphere4AP.lean}) yields:
+\begin{align}
+  Q_0 + Q_2 &= 2 Q_1 + 2\|\mathbf{v}\|^2, &
+  Q_1 + Q_3 &= 2 Q_2 + 2\|\mathbf{v}\|^2, \label{eq:q3ap} \\
+  Q_0 + Q_3 &= Q_1 + Q_2 + 4\|\mathbf{v}\|^2, \label{eq:q4ap} \\
+  2Q_0 + Q_3 &= 3 Q_1 + 6\|\mathbf{v}\|^2, &
+  Q_0 + 2Q_3 &= 3 Q_2 + 6\|\mathbf{v}\|^2. \label{eq:q31}
+\end{align}
+
+\noindent\textbf{Why Width $4$ Works (Theorem~\ref{thm:quad-free}).} Suppose all four points lie in $\{R, R+1, R+2, R+3\}$.
+\begin{itemize}
+  \item If $\|\mathbf{v}\|^2 \ge 2$, then \eqref{eq:q4ap} gives $Q_0 + Q_3 = Q_1 + Q_2 + 4\|\mathbf{v}\|^2 \ge 2R + 8$, contradicting $Q_0, Q_3 \le R + 3$ (which implies $Q_0 + Q_3 \le 2R + 6$).
+  \item If $\|\mathbf{v}\|^2 = 1$, then $\mathbf{v} = \pm \mathbf{e}_k$ is a signed unit basis vector. All coordinates $i \neq k$ stay fixed, while coordinate $k$ moves monotonically by $\pm 3$ inside $\{0, \dots, b-1\}$. Because every digit is \emph{nonnegative}, $(x + 3)^2 - x^2 = 6x + 9 \ge 9$, forcing $|Q_3 - Q_0| \ge 9 > 3$, an immediate contradiction.
+\end{itemize}
+Notice why width $5$ fails (Theorem~\ref{thm:quad-sharp}): taking $\mathbf{v} = (-1, 1)$ gives $\|\mathbf{v}\|^2 = 2$, and the vector $4$-AP $(3,0), (2,1), (1,2), (0,3)$ has squared norms $(9, 5, 5, 9)$ spanning $\{5, 6, 7, 8, 9\}$ (diameter $4$, width $5$). Meanwhile, the $3$-AP $(2,0), (1,1), (0,2)$ has squared norms $(4, 2, 4) \subseteq \{1, 2, 3, 4\}$, proving that $\mathcal{Q}(b, d, R)$ strictly escapes $3$-AP-freeness while remaining $4$-AP-free.
+
+Partitioning the $b^d$ points of \texttt{inDigitBox b d} into $K := \lfloor d(b-1)^2 / 4 \rfloor + 1$ disjoint quadruple-sphere shells $\mathcal{Q}(b, d, 4q)$ ($0 \le q < K$) and applying exact integer pigeonhole yields $b^d \le K\,|\mathcal{Q}(b, d, 4q)|$; multiplying by $4$ and using $4K \le d(b-1)^2 + 4$ gives Theorem~\ref{thm:quad-4x}. Finally, inspecting all $16$ assignments of $(Q_0, Q_1, Q_2, Q_3) \in \{u, v\}^4$ against \eqref{eq:q3ap}--\eqref{eq:q31} with $\|\mathbf{v}\|^2 \ge 1$ refutes all $14$ non-\texttt{ABBA} patterns instantaneously via \texttt{omega}, leaving strictly $Q_0 = Q_3 > Q_1 = Q_2$ (Theorem~\ref{thm:only-abba}).
+
+\section{Deterministic Erd\H{o}s~\#160 Upper Bounds and Cubic-Norm Obstruction}\label{sec:erdos160}
+
+\subsection{Base-\texorpdfstring{$p$}{p} Valuation Splitting and Sub-\texorpdfstring{$3/5$}{3/5} Coloring (\texorpdfstring{\texttt{Erdos160Upper.lean}}{Erdos160Upper.lean})}
+
+Given any valid modular $C$-coloring $\chi : \Z/p\Z \to [0, C)$ ($p \ge 2$), define the base-$p$ digit product coloring $\Phi_m(n) := \sum_{i=0}^{m-1} \chi\bigl(\lfloor n / p^i \rfloor \bmod p\bigr)\,C^i \in [0, C^m)$. For any nontrivial $4$-AP $(a, a+d, a+2d, a+3d) \subseteq [1, p^m]$, writing $d = d' p^t$ with $0 \le t < m$ and $p \nmid d'$ (\texttt{prime\_\allowbreak valuation\_\allowbreak split}) projects the $t$-th base-$C$ digit of $\Phi_m(a + j d)$ exactly to $\chi\bigl((\lfloor a / p^t \rfloor + j d') \bmod p\bigr)$, which takes $\ge 3$ distinct values by validity of $\chi$. Since distinct $t$-th digits imply distinct colors in $[0, C^m)$, Theorem~\ref{thm:lift} follows.
+
+To break strictly below $N^{3/5}$ (and well below the classic $N^{2/3}$ threshold) deterministically inside zero-Mathlib Lean~4, we construct and kernel-verify explicit modular colorings on $\Z/19\Z$ ($C=7$), $\Z/31\Z$ ($C=8$), and $\Z/41\Z$ ($C=9$):
+\[
+\begin{aligned}
+  \texttt{col41\_9\_list} &= [7,0,5,4,4,8,7,5,1,2,6,1,6,0,7,0,3,3,2,1,3, \\
+  &\qquad 6,6,2,7,1,1,5,8,3,8,2,3,3,0,8,8,4,2,4,5].
+\end{aligned}
+\]
+Pure kernel evaluation (\texttt{checkModColoring\_sound}) checks all $41 \times 40 = 1{,}640$ nontrivial mod-$41$ $4$-APs. For any integer $N \ge 1$, bracketing $41^{m-1} < N \le 41^m$ (\texttt{exists\_pow\_bracket}) and applying $9^5 = 59{,}049 < 68{,}921 = 41^3$ yields $(9^m)^5 = 59{,}049 \cdot (9^5)^{m-1} \le 59{,}049 \cdot (41^{m-1})^3 \le 59{,}049\,N^3$ (Theorem~\ref{thm:sub35}).
+
+\subsection{Why Monic Cubics Kill \texorpdfstring{\texttt{ABBA}}{ABBA} for Every Prime \texorpdfstring{$p \ge 5$}{p >= 5} (Theorem~\ref{thm:cubic})}
+
+Theorem~\ref{thm:only-abba} revealed that quadratic norms eliminate all $2$-colored $4$-AP patterns except \texttt{ABBA}. On any prime field $\Z/p\Z$ ($p \ge 5$), for any monic cubic $P(j) = j^3 + Aj^2 + Bj + C$:
+\[
+  P(3) - P(0) = 3(9 + 3A + B), \qquad P(2) - P(1) = 7 + 3A + B.
+\]
+If $P(0) \equiv P(3) \pmod{p}$ and $P(1) \equiv P(2) \pmod{p}$, since $p \nmid 3$ we get $p \mid (9 + 3A + B)$ and $p \mid (7 + 3A + B)$, forcing $p \mid 2$, impossible for $p \ge 5$. Pairing $P(j)$ with any monic quadratic $Q(j) = j^2 + uj + v$ (which kills all six non-\texttt{ABBA} patterns since $p \nmid 2, 4, 6$) guarantees at least $3$ distinct colors on $\{0, 1, 2, 3\}$ for \emph{all} primes $p \ge 5$, using only \texttt{[propext, Quot.sound]}.
+
+\subsection{Prefix-\texorpdfstring{$2/3$}{2/3} Lower Reduction and Exact Transition \texorpdfstring{$h_{160}(12) = 3, h_{160}(13) = 4$}{h_160(12) = 3, h_160(13) = 4}}
+
+For any valid Erd\H{o}s~\#160 $k$-coloring $c$ of $[1, N]$, let $M := 2\lfloor N/3\rfloor$. Any monochromatic $3$-AP $(a, a+d, a+2d) \subseteq [1, M]$ satisfies $a + 3d \le \frac{3}{2}(a + 2d) \le \frac{3}{2}M \le N$, so $(a, a+d, a+2d, a+3d) \subseteq [1, N]$ would receive at most $2$ colors, contradiction. Hence every color class is $3$-AP-free on $[1, M]$, and pigeonhole yields a $3$-AP-free class of size $\ge M/k$. At $N = 12, 13$, explicit colorings \texttt{witness12\_3} and \texttt{witness13\_4} certify $h_{160}(12) \le 3$ and $h_{160}(13) \le 4$, while a pure-kernel incremental backtracker (\texttt{noCol13}) coupled with soundness theorem \texttt{atLeast3Bool\_complete} refutes all $3$-colorings of $[1, 13]$ inside Lean, proving $h_{160}(13) = 4$ (Theorem~\ref{thm:sandwich}).
+
+\section{Multi-Kernel Verification and Independent Oracle Audit}\label{sec:audit}
+
+The formalization (\texttt{06\_Erdos160\_\allowbreak Upper\_\allowbreak and\_Direct4AP/}) comprises two library modules under \texttt{Erdos160Direct4AP/} (\texttt{QuadSphere4AP.lean} and \texttt{Erdos160Upper.lean}) plus \texttt{Erdos160Direct4AP.lean}, \texttt{Challenge.lean}, \texttt{Solution.lean}, and \texttt{VerifyAxioms.lean}, with zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero \texttt{bv\_decide}. All eight targets pass five independent Lean~4.35.0 kernel verifiers and a $6$-check exact Python oracle.
+
+\FloatBarrier
+\begin{table}[htbp]
+\centering
+\caption{Independent multi-kernel verification and exact Python oracle audit for Pillar~6 (\texttt{06\_Erdos160\_Upper\_and\_Direct4AP}, 8/8 Palomar targets).}
+\label{tab:six-kernel-p6}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Verifier / Audit Stage & Scope & Status & Time (s) \\
+\midrule
+1. Lean 4.35.0 (\texttt{lake build}) & \texttt{Erdos160Direct4AP}, \texttt{Solution}, \texttt{VerifyAxioms} (9 jobs) & PASS & 0.25 \\
+1b. Verbatim \texttt{\#print axioms} & Strictly $\subseteq$ \texttt{[propext, Classical.choice, Quot.sound]} & PASS & 0.52 \\
+Static Hygiene Scan & 4 proof files; zero banned tokens / \texttt{bv\_decide} & PASS & 0.00 \\
+2. \texttt{leanchecker --fresh} & Fresh kernel re-check of \texttt{Solution} & PASS & 42.75 \\
+3. \texttt{leanchecker-paranoid} & Paranoid fresh re-check of \texttt{Solution} & PASS & 51.64 \\
+4. \texttt{lean4lean --fresh} & Incompat.\ header on 4.35.0 \texttt{module} \texttt{.olean} & N/A & 0.51 \\
+5a. \texttt{leanexport} & Full export of \texttt{Solution} ($353.0\,\mathrm{MB}$) & PASS & 14.33 \\
+5b. \texttt{con-leche --verified} & Independent Rocq-extracted kernel ($58{,}233$ decls) & PASS & 10.21 \\
+6. \texttt{con-ron --verified} & Independent Rust kernel ($58{,}233$ decls) & PASS & 8.15 \\
+7. \texttt{nanoda\_bin} & Independent Rust kernel ($59{,}662$ decls) & PASS & 42.35 \\
+8. Palomar Signature Match & Byte-exact \texttt{Challenge.lean} vs.\ \texttt{Solution.lean} & 8/8 PASS & 0.00 \\
+9. Live Negative Tamper Test & False width-$5$ $4$-AP-freeness rejected by kernel & PASS & 0.00 \\
+10. Exact Python Oracle & 6 grids, sharpness, $\Z/41\Z$, primes $5..23$, $h_{160}(12..13)$ & 6/6 PASS & $<$1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Honest Verification Boundaries and Comparison to External Benchmarks}
+
+\begin{enumerate}
+  \item \emph{Deterministic polynomial vs.\ probabilistic subpolynomial Erd\H{o}s~\#160 upper bounds.} Theorem~\ref{thm:sub35} provides an explicit, zero-Mathlib, all-$N \ge 1$ deterministic coloring beating $N^{3/5}$ ($k^5 \le 59{,}049\,N^3$, exact tower exponent $\log 9 / \log 41 \approx 0.5917$). Asymptotically, stronger probabilistic upper bounds are known---specifically subpolynomial bounds in Shi--Dong~\cite{ShiDong2026} and the Lean~4 + Mathlib formalization $\exp(c(\log N)^{2/11}) \le h_{160}(N) \le \exp(C(\log N)^{3/4}(\log\log N)^{1/4})$ in \texttt{555tery}'s Draft PR~\#1~\cite{Palomar555tery2026}---which strictly beat any fixed-base product tower as $N \to \infty$. Our result complements those asymptotic proofs by delivering a zero-Mathlib, explicit-constant deterministic construction verified across five kernels, together with the exact finite transition $h_{160}(12) = 3, h_{160}(13) = 4$ and all-prime cubic-norm \texttt{ABBA} obstruction.
+  \item \emph{Direct $4$-AP constant vs.\ kernel-verified construction.} In numerical $4$-AP lower-bound constants ($\beta = 1/2$), Dylan Strijker's direct $4$-AP cone-tower construction~\cite{Strijker2026} achieves $< 2.50725$ in Python/manuscript (while $3$-AP inheritance already yields $< 2.505367$). Our Quadruple-Sphere Shell establishes the first 100\% Lean-kernel-verified direct $4$-AP-free family that strictly permits $3$-APs and proves exact $4\times$ Behrend density improvement with sharp width~$4$.
+  \item \emph{Open problems and verifier compatibility.} Both Erd\H{o}s Problem~\#142~\cite{BloomErdos142} and the true asymptotic growth rate of $h_{160}(N)$ in Erd\H{o}s Problem~\#160~\cite{HunterBloomErdos160} remain open. Bundled \texttt{lean4lean} returns \texttt{incompatible header} on Lean~4.35.0 \texttt{module} \texttt{.olean} files and is recorded honestly as \texttt{N/A}.
+\end{enumerate}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

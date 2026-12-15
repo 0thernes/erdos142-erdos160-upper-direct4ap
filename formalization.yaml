@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+version: v0.4
+project:
+  name: 'Sharp Quadruple-Sphere Direct 4-AP-Free Construction, Explicit Sub-3/5 Deterministic Upper Bound, and Algebraic Cubic-Norm ABBA Obstruction for Erdos Problem #160'
+  description: 'Zero-Mathlib Lean 4.35.0 formalization closing two independent frontiers: (1) Direct 4-AP-free construction allowing 3-APs via the Sharp Quadruple-Sphere Shell {R, R+1, R+2, R+3} in base 2b - 1 (exact sharp width 4, nontrivial 3-AP witness (2, 8, 14), width-5 4-AP counterexample (3, 9, 15, 21), exact 4x Behrend density pigeonhole lower bound 4*b^d <= (d*(b-1)^2 + 4)*|S|, and elimination of all six non-ABBA 2-colored 4-AP patterns); and (2) Two-sided Erdos Problem #160 (h_160(N)) framework featuring universal base-p product lifting h_160(p^m) <= C^m, an explicit deterministic sub-3/5 upper bound k^5 <= 59049 * N^3 for ALL N >= 1 via kernel-verified Z/41Z 9-coloring (log 9 / log 41 ~ 0.59167 < 3/5 < 2/3, plus Z/31Z 8-coloring and Z/19Z 7-coloring), the Algebraic Cubic-Norm ABBA Obstruction for ALL primes p >= 5, unconditional prefix-2/3 Roth lower-bound reduction, and exact finite transition h_160(12) = 3, h_160(13) = 4.'
+  authors:
+  - Alexander Stephen Donahue
+  responsible_maintainers:
+  - Alexander Stephen Donahue
+  license: Apache-2.0
+  orcid: 0009-0006-8168-9648
+  github: 0thernes
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  - cs.LO
+  msc2020:
+  - 11B25
+  - 05D10
+  - 05C15
+  - 03B35
+  - 68V15
+sources:
+- title: 'Sharp Quadruple-Sphere Direct 4-AP-Free Construction and Explicit Sub-3/5 Upper Bound for Erdos Problem #160'
+  authors:
+  - Alexander Stephen Donahue
+  id: https://github.com/0thernes/erdos142-erdos160-upper-direct4ap
+  type: original-proof
+  relationship: other
+  author_endorsement: participated
+  note: Original zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX preprint (not externally peer reviewed); all 8 Palomar targets verified across five independent kernels. Explicitly distinguishes deterministic zero-Mathlib sub-3/5 upper bound from external probabilistic/asymptotic upper bounds (Hunter / Deng-Tidor-Zhao, Shi-Dong arXiv:2607.20752).
+- title: 'On sets of integers which contain no three terms in arithmetical progression'
+  authors:
+  - F. A. Behrend
+  id: https://doi.org/10.1073/pnas.32.12.331
+  type: article
+  relationship: background
+  author_endorsement: not-contacted
+- title: 'New upper bounds for the Erdős-Turán and 4-AP 3-coloring problems'
+  authors:
+  - Ruizhe Shi
+  - Yiqi Dong
+  id: https://arxiv.org/abs/2607.20752
+  type: preprint
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: '8 Palomar-isolated zero-Mathlib Lean 4.35.0 theorems verified across five independent kernels. Erdos Problem #142 and the asymptotic growth rate of h_160(N) in Erdos Problem #160 remain open.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: Erdos160Direct4AP.Palomar.quadSphere_4AP_free
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: Erdos160Direct4AP.Palomar.quadSphere_4AP_sharp_and_allows_3AP
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: Erdos160Direct4AP.Palomar.quadSphere_4x_pigeonhole_lower
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: Erdos160Direct4AP.Palomar.behrend_sphere_coloring_only_ABBA
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: Erdos160Direct4AP.Palomar.prime_product_erdos160_lifting
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: Erdos160Direct4AP.Palomar.erdos160_all_N_explicit_sub_3_5
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: Erdos160Direct4AP.Palomar.cubic_norm_kills_ABBA_all_prime
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: Erdos160Direct4AP.Palomar.erdos160_two_sided_sandwich
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: manual
+    prompting_notes: Alexander Stephen Donahue directed problem selection, mathematical frontier targeting, independent verification criteria, falsification controls, and manuscript review.
+  - method: agent
+    models:
+    - Gemini (Antigravity)
+    - Claude / Codex (local agentic workflows)
+    framework: Antigravity
+    tool_setup: Zero-Mathlib Lean 4.35.0, five independent kernel checkers (lean, leanchecker, leanchecker-paranoid, con-leche, con-ron, nanoda_bin), exact Python oracle, Tectonic AMS-LaTeX.
+  notes: AI-assisted research and formalization under human direction; every headline theorem is independently verified across five operational Lean 4.35.0 kernels with zero sorry and zero custom axioms.
+review:
+  status: self-assessed
+  notes: Not externally peer reviewed. Independently verified across five operational Lean 4.35.0 kernels, exact Challenge/Solution signature match, live negative tamper tests, and independent exact Python oracle.

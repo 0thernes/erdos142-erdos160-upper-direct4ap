@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this formalization or preprint, please cite it as below."
+type: software
+title: "Sharp Quadruple-Sphere Direct 4-AP-Free Sets, Explicit Deterministic Sub-3/5 Upper Bounds for Erdos Problem #160, and the All-Prime Cubic-Norm ABBA Obstruction in Zero-Mathlib Lean 4"
+version: "1.0.0"
+date-released: "2026-12-15"
+license: Apache-2.0
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+repository-code: "https://github.com/0thernes/erdos142-erdos160-upper-direct4ap"
+keywords:
+  - "Erdos Problem 160"
+  - "Erdos Problem 142"
+  - "4-AP-free sets"
+  - "Behrend spheres"
+  - "Lean 4"
+  - "zero-Mathlib"
+  - "Palomar"

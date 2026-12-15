@@ -1,0 +1,10 @@
+'Erdos160Direct4AP.Palomar.quadSphere_4AP_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos160Direct4AP.Palomar.quadSphere_4AP_sharp_and_allows_3AP' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos160Direct4AP.Palomar.quadSphere_4x_pigeonhole_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos160Direct4AP.Palomar.behrend_sphere_coloring_only_ABBA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos160Direct4AP.Palomar.prime_product_erdos160_lifting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos160Direct4AP.Palomar.erdos160_all_N_explicit_sub_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos160Direct4AP.Palomar.cubic_norm_kills_ABBA_all_prime' depends on axioms: [propext, Quot.sound]
+'Erdos160Direct4AP.Palomar.erdos160_two_sided_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]

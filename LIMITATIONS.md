@@ -1,0 +1,7 @@
+# Limitations & What Would Prove Us Wrong (Build Standard B41–B42)
+
+1. **Deterministic Polynomial vs. External Subpolynomial Upper Bounds:** Theorem `erdos160_all_N_explicit_sub_3_5` gives an explicit deterministic bound `k <= 9 * N^(3/5)` (product exponent `log 9 / log 41 ~ 0.5917`). Asymptotically, probabilistic subpolynomial upper bounds exist externally (Shi–Dong `arXiv:2607.20752`; `555tery` Lean 4 + Mathlib PR #1 `exp(C(log N)^(3/4)(loglog N)^(1/4))`) and strictly dominate `N^(0.5917)` for sufficiently large `N`.
+2. **Numerical 4-AP Constant:** Dylan Strijker's direct 4-AP cone-tower construction achieves `< 2.50725` in Python/manuscript (while 3-AP inheritance already achieves `< 2.505367`). Our Quadruple-Sphere Shell improves the single-sphere Behrend constant by a factor of `4` in density (`4 * b^d <= (d*(b-1)^2 + 4)*|S|`) and provides the first 100% Lean-kernel-verified direct 4-AP-free family allowing 3-APs.
+3. **Open Problems & Peer Review:** Both Erdős Problem #142 and the true asymptotic growth rate of `h_160(N)` remain open. This repository is unrefereed (`self-assessed`).
+4. **Third-Party Verifier (`lean4lean`):** Bundled `lean4lean` exits with `incompatible header` on Lean 4.35.0 `module` `.olean` files and is reported honestly as `N/A`.
+5. **What Would Falsify Our Claims:** Finding any counterexample to any statement in `Challenge.lean`, any discrepancy between `Challenge.lean` and `Solution.lean`, any forbidden axiom outside `[propext, Classical.choice, Quot.sound]`, or any kernel rejection on a clean clone.

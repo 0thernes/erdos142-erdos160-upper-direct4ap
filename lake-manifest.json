@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "erdos160_upper_and_direct4ap",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

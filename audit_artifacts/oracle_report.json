@@ -1,0 +1,108 @@
+{
+  "check1_quad_sphere_grid": {
+    "status": "PASS",
+    "grids": [
+      {
+        "b": 2,
+        "d": 3,
+        "N": 27,
+        "best_quad_size": 8,
+        "ratio_vs_single_bound": 1.75
+      },
+      {
+        "b": 3,
+        "d": 2,
+        "N": 25,
+        "best_quad_size": 5,
+        "ratio_vs_single_bound": 1.6667
+      },
+      {
+        "b": 3,
+        "d": 3,
+        "N": 125,
+        "best_quad_size": 13,
+        "ratio_vs_single_bound": 1.9259
+      },
+      {
+        "b": 4,
+        "d": 2,
+        "N": 49,
+        "best_quad_size": 5,
+        "ratio_vs_single_bound": 1.7188
+      },
+      {
+        "b": 4,
+        "d": 3,
+        "N": 343,
+        "best_quad_size": 18,
+        "ratio_vs_single_bound": 2.1797
+      },
+      {
+        "b": 5,
+        "d": 2,
+        "N": 81,
+        "best_quad_size": 5,
+        "ratio_vs_single_bound": 1.8
+      }
+    ]
+  },
+  "check2_sharpness_and_3ap": {
+    "status": "PASS",
+    "3ap_witness": [
+      2,
+      8,
+      14
+    ],
+    "width5_4ap": [
+      3,
+      9,
+      15,
+      21
+    ]
+  },
+  "check3_modular_colorings": {
+    "status": "PASS",
+    "witnesses": [
+      {
+        "p": 19,
+        "C": 7,
+        "exponent": 0.660876
+      },
+      {
+        "p": 31,
+        "C": 8,
+        "exponent": 0.605547
+      },
+      {
+        "p": 41,
+        "C": 9,
+        "exponent": 0.591674
+      }
+    ]
+  },
+  "check4_product_lifting_exact": {
+    "status": "PASS",
+    "checked_bases": [
+      19,
+      31
+    ]
+  },
+  "check5_cubic_norm_all_primes": {
+    "status": "PASS",
+    "exhaustive_primes": [
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23
+    ]
+  },
+  "check6_exact_transition_12_13": {
+    "status": "PASS",
+    "h160_12": 3,
+    "h160_13": 4,
+    "valid_3col_13": 0
+  }
+}

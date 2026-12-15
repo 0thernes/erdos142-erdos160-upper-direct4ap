@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos160Direct4AP.Palomar.quadSphere_4AP_free",
+    "Erdos160Direct4AP.Palomar.quadSphere_4AP_sharp_and_allows_3AP",
+    "Erdos160Direct4AP.Palomar.quadSphere_4x_pigeonhole_lower",
+    "Erdos160Direct4AP.Palomar.behrend_sphere_coloring_only_ABBA",
+    "Erdos160Direct4AP.Palomar.prime_product_erdos160_lifting",
+    "Erdos160Direct4AP.Palomar.erdos160_all_N_explicit_sub_3_5",
+    "Erdos160Direct4AP.Palomar.cubic_norm_kills_ABBA_all_prime",
+    "Erdos160Direct4AP.Palomar.erdos160_two_sided_sandwich"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
