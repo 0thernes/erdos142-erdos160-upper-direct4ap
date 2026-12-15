@@ -1,8 +1,8 @@
 # Locally computed intrinsic Git-object SWHIDs for 06_Erdos160_Upper_and_Direct4AP
 # NOTE: Intrinsic SWHIDs are deterministic SHA-1 hashes of Git objects (ISO/IEC 18670).
 # Archival ingestion into archive.softwareheritage.org requires pushing to a public origin and Save Code Now.
-swh:1:rev:3253c514cc722679fabc4576be9355c2cfbd4401  HEAD
-swh:1:dir:424e3a609e123613aa2603ce6c30c67baabdbac4  HEAD^{tree}
+swh:1:rev:7ad0b6907a67f0cc8f0ef4d24d7451b81849782f  HEAD
+swh:1:dir:7be693cdf37861eaf88f62ba815921a8c072ac34  HEAD^{tree}
 swh:1:cnt:801a48e1906eaba92ee805791df9ee6eeb11e8d4  .editorconfig
 swh:1:cnt:c4a67d46b583697e8ef7ed030ca0f047d55976f7  .gitattributes
 swh:1:cnt:4737f34e84a7c5fff47dc6ca3be4193c3e53328f  .github/workflows/verify.yml
@@ -10,7 +10,7 @@ swh:1:cnt:9b57cd0c8d94359cabc36c715d8b8e6df466cba0  .gitignore
 swh:1:cnt:0e207b61b4f6c9b1c153e91a21a8c8d5ecdb970e  .zenodo.json
 swh:1:cnt:80bb7ae1352207181ae19afed999f9a16bf2a9c2  AGENTS.md
 swh:1:cnt:e87dd5d70a957634c13a9738415527442644037b  CHANGELOG.md
-swh:1:cnt:09948dda3d3447801e4614ca5528d921a7a35c29  CHECKSUMS.sha256
+swh:1:cnt:8a11f113a0a9c9f403b3f2d6930a8cc7ee783604  CHECKSUMS.sha256
 swh:1:cnt:fd1aebdcc9edf3c967719991132029da278180ce  CITATION.cff
 swh:1:cnt:5df8b64c06f5ad78d25df1378d4790df29d46cae  CLAIMS.md
 swh:1:cnt:43c994c2d3617f947bcb5adf1933e21dabe46bb5  CLAUDE.md
@@ -29,7 +29,7 @@ swh:1:cnt:e6f3e969ee86601edf3fcaa02bb2067e1df1cde1  ROADMAP.md
 swh:1:cnt:f2a843006a78b8c061960f4425e88c7257b1d7b2  SECURITY.md
 swh:1:cnt:8fb8495b46207b827eaacf60bdd33986ce99c932  STATEMENT_FIDELITY.md
 swh:1:cnt:9e6145e0c0d8ba4fc458200276015f2e09216f82  SUPPORT.md
-swh:1:cnt:ad1882ad6c285108056006f073940d86c85c2178  SWHIDS.txt
+swh:1:cnt:77cdc763b07dd56f9eb7d949ef3ca5e628d85ead  SWHIDS.txt
 swh:1:cnt:bbad12522a58147553f370deb459138426b143b1  Solution.lean
 swh:1:cnt:5be1eac348aa5f6344d61f8759209f95ea56748f  THIRD_PARTY_NOTICES.md
 swh:1:cnt:3eefcb9dd5b38e2c1dc061052455dd97bcd51e6c  VERSION
