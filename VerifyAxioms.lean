@@ -3,7 +3,11 @@ SPDX-License-Identifier: Apache-2.0
 Copyright (c) 2026 Alexander Stephen Donahue
 Verbatim `#print axioms` audit for all 8 Palomar headline theorems of Pillar 6.
 -/
-import Solution
+module
+
+public import Solution
+
+@[expose] public section
 
 #print axioms Erdos160Direct4AP.Palomar.quadSphere_4AP_free
 #print axioms Erdos160Direct4AP.Palomar.quadSphere_4AP_sharp_and_allows_3AP
