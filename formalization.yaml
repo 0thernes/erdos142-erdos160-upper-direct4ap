@@ -30,7 +30,7 @@ sources:
   type: original-proof
   relationship: other
   author_endorsement: participated
-  note: Original zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX preprint (not externally peer reviewed); all 8 Palomar targets verified across five independent kernels. Explicitly distinguishes deterministic zero-Mathlib sub-3/5 upper bound from external probabilistic/asymptotic upper bounds (Hunter / Deng-Tidor-Zhao, Shi-Dong arXiv:2607.20752).
+  note: Original zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX preprint (not externally peer reviewed); all 8 proofs in Solution.lean (zero sorry, checked by comparator against Challenge.lean placeholders) passed local checks with lean, leanchecker, leanchecker-paranoid, Rocq-extracted con-leche, Rust con-ron, and Rust nanoda_bin. Live Zenodo DOI 10.5281/zenodo.25266997. Explicitly distinguishes deterministic zero-Mathlib sub-3/5 upper bound from external probabilistic/asymptotic upper bounds (Hunter / Deng-Tidor-Zhao, Shi-Dong arXiv:2607.20752).
 - title: 'On sets of integers which contain no three terms in arithmetical progression'
   authors:
   - F. A. Behrend
@@ -47,7 +47,7 @@ sources:
   relationship: background
   author_endorsement: not-contacted
 status:
-  scope: '8 Palomar-isolated zero-Mathlib Lean 4.35.0 theorems verified across five independent kernels. Erdos Problem #142 and the asymptotic growth rate of h_160(N) in Erdos Problem #160 remain open.'
+  scope: '8 Palomar-isolated zero-Mathlib Lean 4.35.0 theorems in Solution.lean (zero sorry in proofs, checked by comparator against Challenge.lean placeholder statements; locally checked with lean, leanchecker, leanchecker-paranoid, con-leche, con-ron, and nanoda_bin). Erdos Problem #142 and the asymptotic growth rate of h_160(N) in Erdos Problem #160 remain open.'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -104,8 +104,8 @@ automation:
     - Gemini (Antigravity)
     - Claude / Codex (local agentic workflows)
     framework: Antigravity
-    tool_setup: Zero-Mathlib Lean 4.35.0, five independent kernel checkers (lean, leanchecker, leanchecker-paranoid, con-leche, con-ron, nanoda_bin), exact Python oracle, Tectonic AMS-LaTeX.
-  notes: AI-assisted research and formalization under human direction; every headline theorem is independently verified across five operational Lean 4.35.0 kernels with zero sorry and zero custom axioms.
+    tool_setup: Zero-Mathlib Lean 4.35.0, local Solution.lean checks (lean, leanchecker, leanchecker-paranoid, Rocq-extracted con-leche, Rust con-ron, Rust nanoda_bin), exact Python oracle (scripts/oracle_verify.py), Tectonic AMS-LaTeX.
+  notes: AI-assisted research and formalization under human direction; all 8 proofs in Solution.lean and Erdos160Direct4AP/* contain zero sorry and use only standard Lean axioms [propext, Classical.choice, Quot.sound].
 review:
   status: self-assessed
-  notes: Not externally peer reviewed. Independently verified across five operational Lean 4.35.0 kernels, exact Challenge/Solution signature match, live negative tamper tests, and independent exact Python oracle.
+  notes: Not externally peer reviewed. Locally verified on Solution.lean with lean, leanchecker, leanchecker-paranoid, con-leche, con-ron, nanoda_bin, Challenge/Solution signature check, a live negative tamper test, and scripts/oracle_verify.py.

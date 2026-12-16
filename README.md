@@ -2,7 +2,7 @@
 
 - **Author:** Alexander Stephen Donahue (Independent Researcher, Spokane, Washington, USA)
 - **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **GitHub:** [https://github.com/0thernes/erdos142-erdos160-upper-direct4ap](https://github.com/0thernes/erdos142-erdos160-upper-direct4ap) · **Email:** `0_0@0thernes.art`
-- **Version:** `v1.0.0` (2026-12-15) · **Status:** *Not peer reviewed* · **License:** **Apache-2.0** (`LICENSE`)
+- **Version:** `v1.0.0` (2026-12-15) · **DOI:** [`10.5281/zenodo.25266997`](https://doi.org/10.5281/zenodo.25266997) · **SWHID:** `swh:1:snp:654825066f6ce694e6e90bc8c6394021401ea6f4` · **Status:** *Not peer reviewed* · **License:** **Apache-2.0** (`LICENSE`)
 
 ## One-Line Purpose
 
@@ -10,7 +10,7 @@ Zero-Mathlib Lean 4.35.0 formalization of the Sharp Quadruple-Sphere direct 4-AP
 
 ## Selected Palomar Targets (`comparator.json`, 8 declarations)
 
-All eight declarations in `Challenge.lean` / `Solution.lean` compile with zero Mathlib, zero `sorry`, zero `native_decide`, zero `bv_decide`, and axioms strictly `<= [propext, Classical.choice, Quot.sound]`:
+All eight theorem **proofs** in `Solution.lean` (and supporting modules in `Erdos160Direct4AP/`) contain zero Mathlib imports, zero `sorry`, zero `admit`, zero `native_decide`, zero `bv_decide`, and axioms strictly `<= [propext, Classical.choice, Quot.sound]`. Palomar's `comparator` checks those `Solution.lean` proofs against the zero-import statement signatures in `Challenge.lean`, which intentionally contain `sorry` placeholders:
 
 1. `Erdos160Direct4AP.Palomar.quadSphere_4AP_free` — Any 4 consecutive squared-norm spheres `{R, R+1, R+2, R+3}` in `{0, ..., b-1}^d` (base `2b-1`) are strictly 4-AP-free.
 2. `Erdos160Direct4AP.Palomar.quadSphere_4AP_sharp_and_allows_3AP` — Exact sharpness of width 4: width 4 allows nontrivial 3-AP `(2, 8, 14)`, while width 5 (`{5..9}`) contains 4-AP `(3, 9, 15, 21)`.
@@ -29,20 +29,22 @@ lake env lean VerifyAxioms.lean
 python3 scripts/oracle_verify.py
 ```
 
-## Five-Kernel Verification Summary
+## Local Multi-Checker Verification Summary (`Solution.lean`)
 
-| Verifier | Result | Time |
-|---|---|---|
-| Lean 4.35.0 (`lake build`, 9 jobs) | PASS | 0.25s |
-| `leanchecker --fresh Solution` | PASS | 42.75s |
-| `leanchecker-paranoid --fresh Solution` | PASS | 51.64s |
-| `con-leche --verified` (58,233 decls) | PASS | 10.21s |
-| `con-ron --verified` (58,233 decls) | PASS | 8.15s |
-| `nanoda_bin` (59,662 decls) | PASS | 42.35s |
-| `lean4lean --fresh` | N/A (incompatible header on 4.35.0 `module` `.olean`) | 0.51s |
-| Challenge/Solution Exact Signature Match | 8/8 PASS | 0.00s |
-| Live Negative Tamper Test (width-5 4-AP-free) | REJECTED (PASS) | 0.00s |
-| Exact Python Oracle | 6/6 PASS | <1.0s |
+Every command below ran locally on `Solution.lean` (or its kernel `.export` file), distinguishing Lean's C++ kernel (`lean` / `leanchecker` / `leanchecker-paranoid`), the Rocq-extracted checker (`con-leche --verified`), and two distinct Rust kernel implementations (`con-ron --verified`, `nanoda_bin`):
+
+| Checker / Check | Scope Checked | Implementation | Result | Time |
+|---|---|---|---|---|
+| Lean 4.35.0 (`lake build`, 9 jobs) | Full package | Lean C++ kernel | PASS | 0.25s |
+| `leanchecker --fresh Solution` | Compiled `Solution.olean` | Lean C++ kernel (fresh env) | PASS | 42.75s |
+| `leanchecker-paranoid --fresh Solution` | Compiled `Solution.olean` | Lean C++ kernel (paranoid) | PASS | 51.64s |
+| `con-leche --verified` (58,233 decls) | `Solution` kernel export | Rocq-extracted checker | PASS | 10.21s |
+| `con-ron --verified` (58,233 decls) | `Solution` kernel export | Rust checker (`con-ron`) | PASS | 8.15s |
+| `nanoda_bin` (59,662 decls) | `Solution` kernel export | Rust checker (`nanoda`) | PASS | 42.35s |
+| `lean4lean --fresh` | Compiled `Solution.olean` | Lean-in-Lean checker | N/A (incompatible header on 4.35.0 `module` `.olean`) | 0.51s |
+| Challenge/Solution Exact Signature Match | `Challenge.lean` vs `Solution.lean` | Type-signature check | 8/8 PASS | 0.00s |
+| Live Negative Tamper Test (width-5 4-AP-free) | Mutated `Solution` | Lean kernel rejection | REJECTED (PASS) | 0.00s |
+| `python3 scripts/oracle_verify.py` | 6 finite/algebraic checks | Python 3 exact integers | 6/6 PASS | <1.0s |
 
 ## Honest Boundary Notice
 
