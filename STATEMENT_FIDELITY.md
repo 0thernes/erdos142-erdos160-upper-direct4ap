@@ -1,9 +1,7 @@
-# Statement Fidelity Audit (`Challenge.lean` vs. Standard Mathematical Literature)
+# Mapping the mathematical statements to Lean
 
-Every theorem in `Challenge.lean` is defined from first principles on `Nat` with zero Mathlib dependencies and zero vacuous loopholes:
-
-1. **`Is4APFree S`:** `∀ a D, 1 <= D → ¬ (S a ∧ S (a+D) ∧ S (a+2D) ∧ S (a+3D))` — exact textbook 4-AP-freeness over `Nat`.
-2. **`inDigitBox b d` and `quadSphereBool b d R`:** Exact base-`(2b-1)` digit expansion of `{0, ..., b-1}^d` inside `[0, (2b-1)^d)` restricted to squared Euclidean norm in `{R, R+1, R+2, R+3}`.
-3. **`ValidErdos160 N k c`:** Exact definition of an Erdős Problem #160 `k`-coloring of `[1, N]`: colors lie in `[0, k)` and every nontrivial 4-AP `(a, a+d, a+2d, a+3d) ⊆ [1, N]` (`d >= 1`) cannot be covered by any two colors `{u, v}` (`AtLeast3Colors`).
-4. **`h_160(12) = 3, h_160(13) = 4`:** Formalized directly as `ValidErdos160 12 3 witness12_3 ∧ ValidErdos160 13 4 witness13_4 ∧ ∀ c, ¬ ValidErdos160 13 3 c`.
-5. **Byte-Exact Comparator Match:** `scripts/verify_six_kernels.py` verifies 8/8 exact declaration signature matches between `Challenge.lean` and `Solution.lean`.
+* `Is4APFree` quantifies over natural starts and positive steps. `inDigitBox` uses base $2b-1$ and digits less than $b$. The four layers have squared norms in $[R,R+4)$.
+* `ValidErdos160 N k c` bounds the colors on $[1,N]$ by $0\le c(x)<k$. For each positive-step progression in that interval, `AtLeast3Colors` rules out coverage by any two values. The function is total on natural numbers. Its values outside this interval do not matter.
+* Original target 8 gives a valid three-color witness at 12, a valid four-color witness at 13, and impossibility with three colors at 13. The lower bound at 12 follows immediately from the progression $(1,2,3,4)$ requiring three colors. This last implication is a reading of the definition, not a separate conjunct.
+* [Challenge.lean](Challenge.lean) records eight statements with placeholders. [Solution.lean](Solution.lean) proves them. The optional verifier compares the text of theorem signatures up to the proof delimiter, including the local definitions in target 7. Text comparison does not replace a semantic comparison of imported definitions.
+* The supplementary [statement checks](StrictCheck.lean) use the supporting namespace `Erdos160Direct4AP`. They introduce no change to the original Palomar list. The conclusion concerns a palette size and a coloring, with the upper bound stated using natural powers.

@@ -3,7 +3,7 @@
 # Copyright (c) 2026 Alexander Stephen Donahue
 """
 Independent Exact Python Oracle Verification for Pillar 6 (`06_Erdos160_Upper_and_Direct4AP`).
-Zero Lean code is reused: every theorem is independently checked by pure Python exact arithmetic.
+Finite witness and grid checks in Python. Lean handles the universal statements.
 """
 
 import json
@@ -11,7 +11,7 @@ import math
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "audit_artifacts" / "oracle_report.json"
+OUT = ROOT / ".lake" / "replay" / "oracle_report.json"
 
 COL41_9 = [7, 0, 5, 4, 4, 8, 7, 5, 1, 2, 6, 1, 6, 0, 7, 0, 3, 3, 2, 1, 3,
            6, 6, 2, 7, 1, 1, 5, 8, 3, 8, 2, 3, 3, 0, 8, 8, 4, 2, 4, 5]
@@ -52,9 +52,11 @@ def has_4ap(S):
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError("Oracle requires enabled assertions. Remove -O and PYTHONOPTIMIZE.")
     report = {}
 
-    # Check 1: Quadruple-Sphere Shell 4-AP-freeness + exact 4x Behrend lower bound across grids
+    # Check 1: Quadruple-Sphere Shell 4-AP-freeness + four-layer pigeonhole bound across grids
     shell_checks = []
     for (b, d) in [(2, 3), (3, 2), (3, 3), (4, 2), (4, 3), (5, 2)]:
         M = d * (b - 1) ** 2
@@ -66,7 +68,7 @@ def main():
                 best_sz = len(S)
         assert 4 * (b ** d) <= (M + 4) * best_sz
         shell_checks.append({"b": b, "d": d, "N": (2 * b - 1) ** d, "best_quad_size": best_sz,
-                             "ratio_vs_single_bound": round((M + 4) * best_sz / (4 * b ** d), 4)})
+                             "ratio_vs_four_layer_bound": round((M + 4) * best_sz / (4 * b ** d), 4)})
     report["check1_quad_sphere_grid"] = {"status": "PASS", "grids": shell_checks}
 
     # Check 2: Sharpness (width 4 allows 3-AP (2,8,14), width 5 fails at (3,9,15,21))
@@ -87,16 +89,17 @@ def main():
                 assert len(vals) >= 3, f"Modular violation at p={p}, a={a}, d={d}"
         mod_res.append({"p": p, "C": C, "exponent": round(math.log(C) / math.log(p), 6)})
     assert 9 ** 5 < 41 ** 3 and 7 ** 3 < 19 ** 2
+    assert 41 ** 28 < 9 ** 49 < 41 ** 29 and 29 * 5 < 3 * 49
     report["check3_modular_colorings"] = {"status": "PASS", "witnesses": mod_res}
 
-    # Check 4: Product-lifting spot check on [1, 19^2 = 361] (49 colors) & [1, 41^2 = 1681] (81 colors)
-    for (p, C, col) in [(19, 7, COL19_7), (31, 8, COL31_8)]:
+    # Check 4: Product-lifting spot check on [1, p^2] for the three listed bases
+    for (p, C, col) in [(19, 7, COL19_7), (31, 8, COL31_8), (41, 9, COL41_9)]:
         N = p * p
         lifted = [col[n % p] + C * col[(n // p) % p] for n in range(N + 1)]
         for a in range(1, N + 1):
             for d in range(1, (N - a) // 3 + 1):
                 assert len({lifted[a + j * d] for j in range(4)}) >= 3
-    report["check4_product_lifting_exact"] = {"status": "PASS", "checked_bases": [19, 31]}
+    report["check4_product_lifting_exact"] = {"status": "PASS", "checked_bases": [19, 31, 41]}
 
     # Check 5: Algebraic cubic-norm ABBA obstruction + (Q, P) 3-coloring for all primes 5 <= p <= 23
     primes = [5, 7, 11, 13, 17, 19, 23]
@@ -142,10 +145,10 @@ def main():
     assert solutions13 == 0
     report["check6_exact_transition_12_13"] = {"status": "PASS", "h160_12": 3, "h160_13": 4, "valid_3col_13": 0}
 
-    OUT.parent.mkdir(exist_ok=True)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
-    print("\nALL 6 INDEPENDENT ORACLE CHECKS PASSED FOR PILLAR 6!")
+    print("\nSix finite checks passed.")
 
 
 if __name__ == "__main__":

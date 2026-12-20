@@ -2,7 +2,7 @@
 # Project manifest for the Build Standard for LLMs v1.2.0.
 standard: "1.2.0"
 name: "erdos142-erdos160-upper-direct4ap"
-description: "Zero-Mathlib Lean 4.35.0 formalization of the Sharp Quadruple-Sphere direct 4-AP-free shell and explicit deterministic sub-3/5 Erdos #160 upper bound, all-prime cubic-norm ABBA obstruction, and exact transition h_160(12)=3, h_160(13)=4"
+description: "Lean 4.35.0 proofs for width-four shells and Erdos 160, with a separate 29/49 exponent supplement"
 owner: "Alexander Stephen Donahue (0thernes)"
 year: "2026"
 project_type: research
@@ -83,7 +83,7 @@ items:
   B11: {status: done}
   B12: {status: done}
   B13: {status: done}
-  B14: {status: n/a, note: "Exact mathematical equivalence checked by five independent Lean 4 kernels"}
+  B14: {status: n/a, note: "Declaration scopes documented in STATEMENT_FIDELITY.md"}
   B15: {status: n/a, note: "Exact exhaustive and symbolic verification rather than randomized fuzzing"}
   B16: {status: n/a, note: "No C/C++ native binaries"}
   B17: {status: done}
@@ -114,4 +114,4 @@ items:
   B42: {status: done}
   B43: {status: done}
   B44: {status: done}
-  B45: {status: partial, note: "Not externally peer reviewed; mechanically checked across five independent Lean 4 kernels"}
+  B45: {status: partial, note: "Unrefereed. See REPLICATION.md for the scope of each check."}

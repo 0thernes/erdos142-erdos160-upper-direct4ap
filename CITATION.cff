@@ -1,9 +1,7 @@
 cff-version: 1.2.0
-message: "If you use this formalization or preprint, please cite it as below."
+message: "Please cite the Git revision used. Historical releases predate the 29/49 supplement."
 type: software
 title: "Sharp Quadruple-Sphere Direct 4-AP-Free Sets, Explicit Deterministic Sub-3/5 Upper Bounds for Erdos Problem #160, and the All-Prime Cubic-Norm ABBA Obstruction in Zero-Mathlib Lean 4"
-version: "1.0.0"
-date-released: "2026-12-15"
 license: Apache-2.0
 authors:
   - family-names: "Donahue"

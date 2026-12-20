@@ -1,7 +1,7 @@
 {
   "title": "Sharp Quadruple-Sphere Direct 4-AP-Free Sets, Explicit Deterministic Sub-3/5 Upper Bounds for Erdos Problem #160, and the All-Prime Cubic-Norm ABBA Obstruction in Zero-Mathlib Lean 4",
   "upload_type": "software",
-  "description": "Zero-Mathlib Lean 4.35.0 formalization of the Sharp Quadruple-Sphere direct 4-AP-free shell (allowing 3-APs, exact sharp width 4, 4x Behrend density pigeonhole lower bound) and an explicit deterministic sub-3/5 upper bound (k^5 <= 59049 * N^3), all-prime cubic-norm ABBA obstruction, and exact transition h_160(12) = 3, h_160(13) = 4 for Erdos Problem #160.",
+  "description": "Lean 4.35.0 formalization of width-four squared-norm shells and deterministic colorings for Erdos problem 160. The original eight Palomar declarations include a 3/5 all-length estimate and a base-41 product family. A separate supplement derives an all-length 29/49 exponent from this family.",
   "creators": [
     {
       "name": "Donahue, Alexander Stephen",
@@ -10,8 +10,6 @@
     }
   ],
   "license": "Apache-2.0",
-  "version": "1.0.0",
-  "publication_date": "2026-12-15",
   "keywords": [
     "Erdos Problem 160",
     "Erdos Problem 142",
@@ -21,5 +19,5 @@
     "zero-Mathlib",
     "Palomar"
   ],
-  "notes": "Not externally peer reviewed. AI-assisted mathematical research and Lean 4 formalization under human direction; verified across five independent Lean 4.35.0 kernels with zero Mathlib, zero sorry, zero native_decide, zero bv_decide, and strictly standard axioms."
+  "notes": "AI-assisted research under human direction, without external peer review. Historical third-party checker records apply to the original solution only."
 }

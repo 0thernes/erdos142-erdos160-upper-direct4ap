@@ -1,0 +1,61 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{An explicit \(29/49\) exponent for the base-\(41\)\\
+coloring in Erd\H{o}s problem \#160}
+\author{Alexander Stephen Donahue\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{Supplement to the Lean development}
+\begin{document}
+\maketitle
+
+Let \(h_{160}(N)\) denote the least number of colors on
+\(\{1,\ldots,N\}\) such that every four-term arithmetic progression
+with positive common difference receives at least three distinct colors.
+The base-\(41\) product construction in~\cite{base} yields an all-length
+estimate \(k^5\le 9^5 N^3\) and a separate family of colorings on powers
+of \(41\). The estimate alone gives exponent \(3/5\). We use the family
+to obtain a strictly smaller rational exponent with the same prefactor.
+
+\paragraph{Proposition.}
+For nonnegative integers \(a,b\) satisfying \(9^b\le 41^a\) and every
+integer \(N\ge 1\), there is a valid coloring with palette size \(k\)
+satisfying \(k^b\le 9^b N^a\). In particular,
+\[
+h_{160}(N)\le 9 N^{29/49}.
+\]
+
+\paragraph{Proof.}
+Choose \(m\ge0\) with \(41^m\le N\le41^{m+1}\).
+Use the product coloring from~\cite{base} of length \(41^{m+1}\)
+with \(k=9^{m+1}\) colors. Its restriction to the first \(N\) points
+is valid since each progression in that prefix is also one in the
+longer interval. Now
+\[
+ k^b=9^b(9^b)^m\le9^b(41^a)^m
+     =9^b(41^m)^a\le9^bN^a .
+\]
+The integer comparisons \(41^{28}<9^{49}<41^{29}\) admit \(a=29\),
+\(b=49\). Taking positive \(49\)th roots gives the stated estimate,
+and \(3/5-29/49=2/245>0\). \hfill\(\square\)
+
+\paragraph{Formal scope.}
+The Lean module \texttt{Erdos160Direct4AP.StrictPower} proves the
+integer inequalities for the palette size and the existence of the
+coloring. The real-root interpretation is elementary arithmetic outside
+Lean. The extra comparison with \(41^{28}\) is checked separately in
+\texttt{StrictCheck.lean}. This is a consequence of an existing construction.
+It makes no claim of optimality or improvement over other constructions.
+
+\begin{thebibliography}{1}
+\raggedright
+\bibitem{base} A.~S.~Donahue, \emph{Erd\H{o}s \#160 and direct 4-AP
+constructions}, Lean source, \texttt{Erdos160Upper.lean},
+\href{https://github.com/0thernes/erdos142-erdos160-upper-direct4ap/blob/1330c4c7952cf0501808457492aa514f5d0b4e10/Erdos160Direct4AP/Erdos160Upper.lean}{revision \texttt{1330c4c7952c}}.
+The product family is the second conjunct of
+\texttt{erdos160\_all\_N\_explicit\_sub\_3\_5}.
+\end{thebibliography}
+\end{document}

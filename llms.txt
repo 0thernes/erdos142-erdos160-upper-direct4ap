@@ -1,11 +1,3 @@
-# erdos142-erdos160-upper-direct4ap
+# Erdős #160 and direct 4-AP-free constructions
 
-> Zero-Mathlib Lean 4.35.0 formalization of the Sharp Quadruple-Sphere direct 4-AP-free shell (allowing 3-APs, exact width-4 sharpness, 4x Behrend density lower bound) and an explicit deterministic sub-3/5 upper bound, all-prime cubic-norm ABBA obstruction, and exact transition `h_160(12) = 3, h_160(13) = 4` for Erdős Problem #160.
-
-## Documentation
-- [README.md](README.md): Overview, Palomar targets, and five-kernel audit summary
-- [STATEMENT_FIDELITY.md](STATEMENT_FIDELITY.md): Exact mapping from mathematical definitions to `Challenge.lean`
-- [CLAIMS.md](CLAIMS.md): Claim-by-claim evidence ledger
-- [LIMITATIONS.md](LIMITATIONS.md): Trust boundaries and comparison to external benchmarks
-- [REPLICATION.md](REPLICATION.md): Clean-clone build and verification commands
-- [AGENTS.md](AGENTS.md): Canonical instructions for agents
+[Claims](CLAIMS.md) maps eight original Palomar declarations and three supplemental Lean results. The original all-length inequality gives exponent 3/5. [StrictPower.lean](Erdos160Direct4AP/StrictPower.lean) derives the 29/49 estimate from the base-41 product family. See the [supplement](paper/StrictPower.pdf), [limitations](LIMITATIONS.md) and [replay](REPLICATION.md). The historical checker reports cover the original solution only.

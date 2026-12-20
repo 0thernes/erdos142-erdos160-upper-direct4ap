@@ -1,24 +1,42 @@
-name: Informational Lean 4 & Oracle Verification
+name: Verify Lean statements and finite examples
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - name: Install elan and pinned Lean 4.35.0
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check tracked files before building
         run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          sha256sum --strict -c CHECKSUMS.sha256
+          diff -u <(git ls-files | grep -vxF CHECKSUMS.sha256) <(cut -c67- CHECKSUMS.sha256)
+        shell: bash
+      - name: Install elan 4.5.0
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --retry 3 -o elan.tar.gz \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz" | sha256sum -c -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Build zero-Mathlib Lean 4 targets
-        run: lake build Erdos160Direct4AP Solution VerifyAxioms
-      - name: Audit axioms verbatim
-        run: lake env lean VerifyAxioms.lean
-      - name: Run independent exact Python oracle
+      - name: Test axiom report checks
+        run: python3 scripts/test_replay_strict.py
+      - name: Build and audit the eight original and three supplemental declarations
+        run: python3 scripts/replay_strict.py
+      - name: Run finite checks
         run: python3 scripts/oracle_verify.py
-      - name: Verify SHA-256 manifest
-        run: sha256sum -c CHECKSUMS.sha256
+      - name: Verify that replay preserved tracked evidence
+        run: git diff --exit-code
